@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Cleaner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen p-6">
+
+    <div class="">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">🧹 HTML Cleaner</h1>
+            <p class="text-gray-500 mt-1">Paste dirty HTML → Get clean HTML instantly</p>
+        </div>
+
+
+
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Input -->
+            <div class="bg-white rounded-xl shadow p-4">
+
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="text-lg font-semibold text-gray-700">📥 Dirty HTML</h2>
+                    <span id="inputCount" class="text-sm text-gray-400">0 chars</span>
+                </div>
+                <textarea id="inputHTML" oninput="updateCount()" placeholder="Paste your dirty HTML here..."
+                    class="w-full h-[500px] p-3 border border-gray-200 rounded-lg font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-400 bg-gray-50">
+        </textarea>
+                <button onclick="cleanHTML()"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-lg transition">
+                    ✨ Clean HTML
+                </button>
+            </div>
+
+            <!-- Output -->
+            <div class="bg-white rounded-xl shadow p-4">
+
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="text-lg font-semibold text-gray-700">✅ Clean HTML</h2>
+                    <span id="outputCount" class="text-sm text-gray-400">0 chars</span>
+                </div>
+                <textarea id="outputHTML" readonly placeholder="Clean HTML will appear here..."
+                    class="w-full h-[500px] p-3 border border-gray-200 rounded-lg font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-green-400 bg-gray-50">
+        </textarea>
+                <button onclick="copyOutput()"
+                    class="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg transition">
+                    📋 Copy Output
+                </button>
+            </div>
+
+        </div>
+
+        <div class="flex gap-3 mb-4 pt-7 justify-end">
+
+
+            <button onclick="clearAll()"
+                class="bg-red-500 hover:bg-red-600 text-white font-semibold px-6 py-2 rounded-lg transition">
+                🗑️ Clear All
+            </button>
+
+            <button onclick="downloadHTML()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg">
+                ⬇️ Download HTML
+            </button>
+        </div>
+
+
+        <!-- Stats Bar -->
+        <div id="statsBar"
+            class="hidden mt-4 bg-white rounded-xl shadow p-3 flex gap-6 justify-center text-sm text-gray-600">
+            <span>📊 Input: <strong id="statInput">0</strong> chars</span>
+            <span>📉 Output: <strong id="statOutput">0</strong> chars</span>
+            <span>🔥 Removed: <strong id="statRemoved">0</strong> chars (<strong id="statPercent">0</strong>%)</span>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
